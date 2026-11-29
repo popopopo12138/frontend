@@ -1,44 +1,47 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="zh-CN"><head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>高校智体 · 高校体育动作复核与过程性评价</title><link rel="icon" href="data:,"><link rel="stylesheet" href="/css-v2/bundle.css?v=20261128a">
-  <script defer src="/vendor/echarts.min.js"></script><script defer src="/app.js?v=20261128b"></script><script defer src="/multisport.js?v=20261129a"></script><script defer src="/attendance.js?v=20261128a"></script>
+  <title>高校智体 · 高校体育动作复核与过程性评价</title><link rel="icon" href="data:,"><link rel="stylesheet" href="/css-v2/bundle.css?v=20261128a"><link rel="stylesheet" href="/css-v2/student-home.css?v=2">
+  <script defer src="/vendor/echarts.min.js"></script><script defer src="/app.js?v=20261129c"></script><script defer src="/multisport.js?v=20261129b"></script><script defer src="/attendance.js?v=20261128a"></script><script defer src="/student-home.js?v=1"></script>
 </head><body class="cover-active">
 <header class="site-header"><a class="wordmark" href="/" aria-label="高校智体 首页"><strong class="wordmark-name" aria-hidden="true"><svg class="brand-emblem" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" focusable="false"><rect x="2" y="2" width="16" height="16" rx="4"/><path d="M5.5 13.5c2.5-4 5.5-6 9-6.5"/></svg><span class="logo-word">高校智体</span></strong><span>高校体育动作复核与过程评价</span></a>
-  <div class="account-header"><button class="text-button privacy-trigger" type="button">视频说明</button><span id="account-name" class="header-note">未登录</span><button id="account-open" class="text-button" type="button">登录 / 注册</button><button id="process-eval-open" class="text-button" type="button" hidden>过程评价</button><button id="classes-open" class="text-button" type="button" hidden>班级</button><button id="history-open" class="text-button" type="button" hidden>我的记录</button><button id="account-logout" class="text-button" type="button" hidden>退出</button></div>
+  <div class="account-header"><button class="text-button privacy-trigger" type="button">视频说明</button><span id="account-name" class="header-note">未登录</span><button id="account-open" class="text-button" type="button">登录 / 注册</button><button id="process-eval-open" class="text-button" type="button" hidden>过程评价</button><button id="classes-open" class="text-button" type="button" hidden>班级</button><button id="history-open" class="text-button" type="button" hidden>分析记录</button><button id="account-logout" class="text-button" type="button" hidden>退出</button></div>
 </header>
 <main>
   <section id="cover-page" class="screen cover-page" aria-labelledby="cover-title">
-    <div class="cover-shade"></div>
-    <div class="cover-stage">
-      <div class="cover-content">
-        <p class="cover-kicker">全国高校公体课 · 专项课 · 校队</p>
-        <h1 id="cover-title">每次课堂与课后练习<br><span>都有可复核的记录</span></h1>
-        <p class="cover-description">上传手机拍摄的练习视频，获得逐帧可复核的角度与计数报告，并联动课后打卡与手环乐跑抵扣</p>
-        <div class="cover-actions"><button id="cover-enter" class="cover-enter" type="button">进入工作台 <span aria-hidden="true">→</span></button></div>
-        <p class="cover-meta-line">篮球 · 足球颠球 · 排球垫球 · 羽毛球发球 · 乒乓球攻球 · 网球正手 · 武术/瑜伽/操舞</p>
-        <p id="cover-status" class="cover-status" aria-live="polite"></p>
+    <div class="welcome-shell">
+      <div class="welcome-header"><div class="welcome-brand"><span class="welcome-mark" aria-hidden="true">体</span><strong>高校智体</strong></div><span>高校体育教学与运动成长</span></div>
+      <div class="welcome-main">
+        <div class="cover-content">
+          <h1 id="cover-title">让每一次运动，<br><span>都看得见成长。</span></h1>
+          <p class="cover-description">从课堂到课后，轻松查看班级与作业，记录运动过程，了解自己的每一次进步。</p>
+          <div class="cover-actions"><button id="cover-enter" class="cover-enter" type="button">进入工作台 <span aria-hidden="true">→</span></button></div>
+          <p id="cover-status" class="cover-status" aria-live="polite"></p>
+        </div>
+        <div class="welcome-image" role="img" aria-label="校园运动场"><div class="welcome-image-caption"><span>高校智体</span><strong>让运动，留下成长的痕迹</strong></div></div>
       </div>
-      <div class="cover-callouts" aria-hidden="true">
-        <div class="cover-pin"><span class="cover-pin-dot"></span><span class="cover-pin-label">足球颠球</span><span class="cover-pin-val">连颠 14 次 · 左右脚 7 / 7（示例）</span></div>
-        <div class="cover-pin"><span class="cover-pin-dot"></span><span class="cover-pin-label">排球垫球</span><span class="cover-pin-val">双肘 168° · 连续 11 次（示例）</span></div>
-        <div class="cover-pin"><span class="cover-pin-dot"></span><span class="cover-pin-label">校内有效运动</span><span class="cover-pin-val">45 min → 抵扣 1.5 次乐跑（示例）</span></div>
-      </div>
+      <div class="welcome-features" aria-label="平台功能"><div><strong>班级与作业</strong><span>课程信息与学习任务</span></div><div><strong>运动分析</strong><span>上传视频，查看动作报告</span></div><div><strong>过程性评价</strong><span>查看运动与学习记录</span></div></div>
     </div>
-    <div class="cover-product-peek" aria-hidden="true">
-      <div class="peek-stat"><span>集成课程与体测</span><strong>10 大类</strong><em>球类 · 套路 · 国家体测</em></div>
-      <div class="peek-stat"><span>动作复核依据</span><strong>17 点姿态</strong><em>逐帧曲线 · 关键帧可点开</em></div>
-      <div class="peek-stat"><span>过程评价维度</span><strong>3 项联动</strong><em>规则分 · 学期打卡 · 乐跑抵扣</em></div>
-      <div class="peek-stat"><span>手环有效运动换算</span><strong>30 min = 1 次</strong><em>心率与血压联合校验</em></div>
+  </section>
+  <section id="student-home" class="screen student-home" hidden aria-labelledby="student-greeting">
+    <div class="student-home-inner">
+      <div class="student-intro"><div><p class="student-eyebrow">高校智体 / 学生工作台</p><h1 id="student-greeting"></h1><p>你的课程、作业与运动记录，都在这里。</p></div><label class="student-term">学期<select id="student-term"><option value="">全部学期</option></select></label></div>
+      <div class="student-primary"><div class="student-classes-panel"><div class="student-section-head"><div><p class="student-kicker">MY CLASSES</p><h2>我的班级</h2></div><button id="student-manage-classes" type="button" class="student-link">管理班级 →</button></div><div id="student-classes" aria-live="polite"></div></div><div class="student-campus-image" role="img" aria-label="校园运动场"></div></div>
+      <div class="student-section-head student-services-head"><div><p class="student-kicker">YOUR WORKSPACE</p><h2>学习与运动</h2></div></div>
+      <div class="student-services"><button type="button" data-student-action="work"><strong>作业与成绩</strong><span>查看班级作业和已提交成绩</span><b aria-hidden="true">↗</b></button><button type="button" data-student-action="attendance"><strong>考勤与请假</strong><span>查看请假记录和申请</span><b aria-hidden="true">↗</b></button><button type="button" data-student-action="evaluation"><strong>过程性评价</strong><span>查看运动与过程评价</span><b aria-hidden="true">↗</b></button><button type="button" data-student-action="fitness"><strong>体测</strong><span>进入体测项目分析</span><b aria-hidden="true">↗</b></button><button type="button" data-student-action="analysis"><strong>AI 动作分析</strong><span>选择项目并上传练习视频</span><b aria-hidden="true">↗</b></button><button type="button" data-student-action="history"><strong>分析记录</strong><span>查看已生成的分析报告</span><b aria-hidden="true">↗</b></button></div>
+      <p id="student-home-status" class="student-data-note" role="status"></p>
+      <p class="student-data-note">班级学期以教师创建时填写的信息为准。考勤明细和体测历史待接口支持后展示。</p>
     </div>
   </section>
   <section id="upload-page" class="screen upload-layout" hidden>
+    <button id="student-upload-back" class="student-upload-back" type="button" hidden>← 返回学生工作台</button>
     <div id="coach-alerts" class="coach-alerts" hidden></div>
     <div class="upload-art-space" aria-hidden="true"><div class="art-motto">高校智体</div></div>
     <div class="upload-main">
       <div id="sport-picker" class="sport-picker" aria-label="选择运动项目">
         <div class="sport-picker-head"><strong>选择课程项目</strong><span>公体课 · 专项课 · 校队</span></div>
         <div id="sport-grid" class="sport-grid"></div>
+        <div class="fitness-entry"><button type="button" class="sport-card" data-sport-pick="fitness_test" id="fitness-pick">体测项目</button></div>
         <div id="subaction-bar" class="subaction-bar" hidden></div>
         <p id="accessibility-branch-note" class="accessibility-branch-note" hidden></p>
       </div>
@@ -171,7 +174,7 @@
                             <button id="coach-to-shoot" class="button dark" type="button">进入多项目分析</button></article>
                             <article class="coach-card">
                               <div class="coach-card-head">
-                                <h2>班级数据</h2>
+                                  <h2>班级数据</h2><label class="coach-term-label">学期 <select id="coach-term"><option value="">全部学期</option></select></label>
                                 <span id="coach-class-count" class="small muted"></span></div>
                                 <div id="coach-classes"></div>
                               </article>

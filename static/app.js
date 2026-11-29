@@ -49,6 +49,7 @@ const windowText = range => range ? `${seconds(range.start_time)}–${seconds(ra
 function showPage(id) {
   document.querySelectorAll('.screen').forEach(page => { page.hidden = page.id !== id; });
   document.body.classList.toggle('cover-active',id==='cover-page');
+  $('student-upload-back').hidden = id !== 'upload-page' || !state.user || state.role !== 'student';
   $('recent-analysis').hidden = id !== 'upload-page' || !!state.user || !state.recent;
   $('account-history').hidden = (id !== 'upload-page' || !state.user) && !$('history-dialog').open;
   window.scrollTo(0, 0);
@@ -464,6 +465,7 @@ $('analyze-btn').addEventListener('click', async () => {
 });
 async function returnToHome() {
   if (state.role === 'coach') { await renderCoachHome(); showPage('coach-page'); return; }
+  if (state.user) { await showStudentHome(); return; }
   returnToUpload();
 }
 async function renderCoachHome() {
@@ -882,7 +884,7 @@ $('cover-enter').addEventListener('click',async()=>{
   if(!reduceMotion)$('cover-page').classList.add('cover-entering');
   try {
     await Promise.all([accountReady,new Promise(resolve=>setTimeout(resolve,reduceMotion?0:420))]);
-    if(state.user){ if(state.role==='coach'){ await renderCoachHome(); showPage('coach-page'); } else { showPage('upload-page'); await loadRecent(); } } else openAccountDialog();
+    if(state.user){ await returnToHome(); } else openAccountDialog();
   } finally { $('cover-page').classList.remove('cover-entering');$('cover-enter').disabled=false;text('cover-status',''); }
 
 });
@@ -978,6 +980,7 @@ async function loadClasses() {
     const data=await classRequest('/api/classes');
     if(state.user!==user || state.classGeneration!==generation)return;
     state.classes=data.classes;
+    if (typeof renderStudentHomeClasses === 'function') renderStudentHomeClasses();
     $('class-list').innerHTML=data.classes.length ? data.classes.map(c=>`<div class="class-row"><strong>${escapeHtml(c.name)}</strong> · ${c.role==='teacher'?'创建者 / 教师':'成员'} ${c.role==='teacher'?`<p class="small">邀请码：<strong>${escapeHtml(c.invite_code)}</strong>（请谨慎分享）</p>`:''}<button class="text-button" type="button" data-class-open="${escapeHtml(c.id)}">查看班级</button>${c.role==='member'?`<button class="text-button" type="button" data-class-leave="${escapeHtml(c.id)}">退出班级</button>`:''}</div>`).join('') : '<p class="small muted">还没有班级。</p>';
   } catch(error){if(state.user===user && state.classGeneration===generation)text('class-message',error.message);}
 }
@@ -1289,7 +1292,15 @@ async function renderCoachHome() {
   try {
     const response = await fetch('/api/classes', {cache:'no-store'});
     if (!response.ok) throw new Error();
-    const classes = (await response.json()).classes.filter(item => item.role === 'teacher');
+    const allClasses = (await response.json()).classes.filter(item => item.role === 'teacher');
+    const termSelect = $('coach-term');
+    const selectedTerm = termSelect?.value || '';
+    if (termSelect) {
+      const terms = [...new Set(allClasses.map(item => item.term).filter(Boolean))].sort().reverse();
+      termSelect.innerHTML = '<option value="">全部学期</option>' + terms.map(term => '<option value="' + escapeHtml(term) + '">' + escapeHtml(term) + '</option>').join('');
+      termSelect.value = terms.includes(selectedTerm) ? selectedTerm : '';
+    }
+    const classes = selectedTerm ? allClasses.filter(item => item.term === selectedTerm) : allClasses;
     state.coachClasses = classes;
     if (!state.coachClassId || !classes.some(item => item.id === state.coachClassId)) {
       state.coachClassId = classes.length ? classes[0].id : null;

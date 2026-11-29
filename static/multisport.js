@@ -608,17 +608,24 @@
     const subBar = byId('subaction-bar');
     if (!grid) return;
 
-    grid.innerHTML = ms.catalog.map(sport => {
+    grid.innerHTML = ms.catalog.filter(sport => sport.id !== 'aerobics' && sport.id !== 'fitness_test').map(sport => {
       const active = sport.id === ms.sportId;
       return `<button type="button" class="sport-card${active ? ' is-active' : ''}" data-sport-pick="${esc(sport.id)}" aria-pressed="${String(active)}">`
         + `<span class="sport-card-name">${esc(sport.name)}</span>`
         + `</button>`;
     }).join('');
 
+    const fitnessButton = byId('fitness-pick');
+    if (fitnessButton) {
+      fitnessButton.hidden = !ms.catalog.some(sport => sport.id === 'fitness_test');
+      fitnessButton.classList.toggle('is-active', ms.sportId === 'fitness_test');
+      fitnessButton.setAttribute('aria-pressed', String(ms.sportId === 'fitness_test'));
+    }
+
     const { sport, action } = getSelected();
     if (subBar) {
       const actions = sport.actions || [];
-      if (actions.length > 1) {
+      if (actions.length) {
         subBar.hidden = false;
         const label = sport.id === 'basketball' ? '分支' : (sport.id === 'fitness_test' ? '体测项目' : '动作');
         subBar.innerHTML = `<span class="subaction-label">${label}</span>` + actions.map(a => {
@@ -652,9 +659,10 @@
     const opts = ms.catalog.map(s => `<option value="${esc(s.id)}">${esc(s.name)}</option>`).join('');
     ['new-class-sport', 'work-sport', 'pe-workout-sport'].forEach(id => {
       const el = byId(id);
-      if (el && !el.dataset.filled) {
+      if (el) {
+        const selected = el.value;
         el.innerHTML = opts;
-        el.dataset.filled = '1';
+        if (selected && Array.from(el.options).some(option => option.value === selected)) el.value = selected;
       }
     });
   }

@@ -40,7 +40,7 @@ body.cover-active { height: auto; min-height: 100svh; overflow: auto; }
   .welcome-header > span { display: none; }
   .welcome-brand { font-size: 21px; }
   .welcome-main { min-height: 590px; border-radius: 0 0 50% 50% / 0 0 4% 4%; }
-  .welcome-image { background-position: 65% center; }
+  .welcome-image { background-position: 76% center; }
   .welcome-image::after { background: linear-gradient(90deg, rgba(8,20,39,.87), rgba(8,20,39,.42)); }
   #cover-page #cover-title { font-size: 43px; }
   #cover-page .cover-description { font-size: 16px; }

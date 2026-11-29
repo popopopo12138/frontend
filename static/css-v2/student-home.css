@@ -5,45 +5,48 @@
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Microsoft YaHei", sans-serif;
 }
 body.cover-active { height: auto; min-height: 100svh; overflow: auto; }
-#cover-page.cover-page { display: block; min-height: 100svh; background: #f5f7fa; color: #1d2532; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Microsoft YaHei", sans-serif; }
+#cover-page.cover-page { display: block; min-height: 100svh; background: #f8f9fc; color: #142038; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Microsoft YaHei", sans-serif; }
 #cover-page * { text-shadow: none; }
-.welcome-shell { max-width: 1440px; margin: 0 auto; padding: 0 64px 40px; }
-.welcome-header { display: flex; justify-content: space-between; align-items: center; min-height: 94px; border-bottom: 1px solid #e7e9ed; color: #8b939e; font-size: 13px; }
-.welcome-brand { display: flex; align-items: center; gap: 11px; color: #202b3b; font-size: 18px; letter-spacing: -.03em; }
-.welcome-mark { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: #233c54; color: white; font-size: 17px; font-weight: 600; }
-.welcome-main { display: grid; grid-template-columns: .95fr 1.05fr; gap: 70px; align-items: center; padding: 74px 0 65px; }
-#cover-page .cover-content { width: 100%; max-width: 550px; padding: 0; }
-#cover-page #cover-title { margin: 0 0 24px; color: #202b3b; font: 650 clamp(36px, 4.2vw, 60px)/1.23 -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Microsoft YaHei", sans-serif; letter-spacing: -.045em; }
-#cover-page #cover-title span { color: #74879a; font-weight: 650; }
-#cover-page .cover-description { max-width: 435px; margin: 0 0 32px; color: #77818e; font-size: 16px; line-height: 1.9; text-shadow: none; }
-#cover-page #cover-enter.cover-enter { min-width: 156px; height: 50px; padding: 0 22px; border-radius: 13px; background: #253f59; color: #fff; font-size: 15px; font-weight: 600; box-shadow: none; }
-#cover-page #cover-enter.cover-enter:hover { background: #345b7a; }
+.welcome-shell { position: relative; width: 100%; }
+.welcome-header { position: absolute; z-index: 3; top: 0; left: 50%; width: min(1280px, calc(100% - 112px)); transform: translateX(-50%); display: flex; justify-content: space-between; align-items: center; min-height: 100px; color: rgba(255,255,255,.82); font-size: 13px; }
+.welcome-brand { color: white; font-size: 24px; font-weight: 700; letter-spacing: -.04em; }
+.welcome-main { position: relative; min-height: 660px; display: flex; align-items: center; overflow: hidden; border-radius: 0 0 50% 50% / 0 0 8% 8%; }
+.welcome-image { position: absolute; inset: 0; background: #21334f url('/welcome-runners.png') 57% center / cover no-repeat; }
+.welcome-image::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(8,20,39,.88) 0%, rgba(10,24,45,.72) 32%, rgba(9,22,42,.08) 72%); }
+#cover-page .cover-content { width: min(1280px, calc(100% - 112px)); max-width: none; margin: 0 auto; padding: 104px 0 76px; }
+#cover-page #cover-title { margin: 0 0 26px; color: white; font: 700 clamp(44px, 5.2vw, 72px)/1.18 -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Microsoft YaHei", sans-serif; letter-spacing: -.04em; }
+#cover-page .cover-description { max-width: 400px; margin: 0 0 34px; color: rgba(255,255,255,.84); font-size: 17px; line-height: 1.9; text-shadow: none; }
+#cover-page #cover-enter.cover-enter { min-width: 160px; height: 52px; padding: 0 25px; border-radius: 12px; background: #315ce9; color: #fff; font-size: 15px; font-weight: 650; box-shadow: 0 8px 28px rgba(24,65,190,.24); }
+#cover-page #cover-enter.cover-enter:hover { background: #254bce; }
 #cover-page #cover-enter:focus-visible { outline: 3px solid #729dc2; outline-offset: 4px; }
-#cover-page .cover-status { color: #667c90; margin-top: 12px; }
-.welcome-image { position: relative; min-height: 440px; overflow: hidden; border-radius: 26px; background: #e2e6e7 url('/cover-campus-sports.png') 64% center / cover no-repeat; box-shadow: 0 18px 48px rgba(36, 56, 74, .12); }
-.welcome-image-caption { position: absolute; left: 24px; bottom: 24px; display: grid; gap: 5px; padding: 14px 19px; border: 1px solid rgba(255, 255, 255, .55); border-radius: 15px; background: rgba(248, 250, 252, .88); color: #2c4054; backdrop-filter: blur(14px); }
-.welcome-image-caption span { color: #738396; font-size: 12px; }
-.welcome-image-caption strong { font-size: 14px; font-weight: 600; }
-.welcome-features { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid #e1e5e9; }
-.welcome-features > div { padding: 28px 24px 0 0; }
-.welcome-features > div + div { padding-left: 28px; border-left: 1px solid #e1e5e9; }
+#cover-page .cover-status { color: rgba(255,255,255,.82); margin-top: 16px; }
+.welcome-features { width: min(1280px, calc(100% - 112px)); margin: 0 auto; padding: 70px 0 80px; display: grid; grid-template-columns: repeat(3, 1fr); }
+.welcome-features > div { padding: 0 40px; }
+.welcome-features > div:first-child { padding-left: 0; }
+.welcome-features > div + div { border-left: 1px solid #dce2ec; }
 .welcome-features strong, .welcome-features span { display: block; }
-.welcome-features strong { color: #344151; font-size: 15px; font-weight: 600; }
-.welcome-features span { margin-top: 9px; color: #89929d; font-size: 13px; line-height: 1.5; }
+.welcome-features strong { color: #142443; font-size: 21px; font-weight: 650; }
+.welcome-features span { margin-top: 13px; color: #647187; font-size: 15px; line-height: 1.7; }
 @media (max-width: 850px) {
-  .welcome-shell { padding: 0 26px 40px; }
-  .welcome-header { min-height: 72px; }
-  .welcome-main { grid-template-columns: 1fr; gap: 32px; padding: 58px 0 44px; }
-  .welcome-image { min-height: 280px; }
+  .welcome-header { width: calc(100% - 48px); min-height: 78px; }
+  #cover-page .cover-content { width: calc(100% - 48px); }
+  .welcome-main { min-height: 600px; }
+  .welcome-image { background-position: 62% center; }
+  .welcome-image::after { background: linear-gradient(90deg, rgba(8,20,39,.85), rgba(8,20,39,.38)); }
+  .welcome-features { width: calc(100% - 48px); margin: 0 auto; padding: 55px 0; }
+  .welcome-features > div { padding: 0 22px; }
 }
 @media (max-width: 520px) {
-  .welcome-shell { padding: 0 20px 32px; }
-  .welcome-header > span { font-size: 11px; }
-  .welcome-main { padding-top: 48px; }
-  #cover-page #cover-title { font-size: 37px; }
-  .welcome-image { min-height: 230px; border-radius: 19px; }
+  .welcome-header > span { display: none; }
+  .welcome-brand { font-size: 21px; }
+  .welcome-main { min-height: 590px; border-radius: 0 0 50% 50% / 0 0 4% 4%; }
+  .welcome-image { background-position: 65% center; }
+  .welcome-image::after { background: linear-gradient(90deg, rgba(8,20,39,.87), rgba(8,20,39,.42)); }
+  #cover-page #cover-title { font-size: 43px; }
+  #cover-page .cover-description { font-size: 16px; }
   .welcome-features { grid-template-columns: 1fr; }
-  .welcome-features > div, .welcome-features > div + div { padding: 20px 0 0; border-left: 0; }
+  .welcome-features > div, .welcome-features > div:first-child { padding: 20px 0; }
+  .welcome-features > div + div { border-left: 0; border-top: 1px solid #dce2ec; }
 }
 .student-home-inner { max-width: 1370px; margin: 0 auto; padding: 58px 54px 72px; }
 .student-intro { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 38px; }

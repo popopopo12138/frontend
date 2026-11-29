@@ -667,6 +667,13 @@
     });
   }
 
+  byId('upload-drop-card')?.addEventListener('keydown', event => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      byId('file-input')?.click();
+    }
+  });
+
   document.addEventListener('click', event => {
     const dropCard = event.target.closest && event.target.closest('#upload-drop-card');
     if (dropCard) {

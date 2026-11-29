@@ -4,6 +4,24 @@
   color: #1d2532;
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Microsoft YaHei", sans-serif;
 }
+
+#class-page { background: #f3f6fa; color: #1d2d44; }
+#class-page .class-main { max-width: 1320px; }
+#class-page .class-code-box, #class-page .class-col, #class-page .class-process-section { border: 1px solid #e7ebf1; border-radius: 18px; background: #fff; padding: 24px; }
+#class-page .class-grid { gap: 20px; margin-top: 20px; }
+#class-page .class-col + .class-col { border-left: 1px solid #e7ebf1; padding: 24px; }
+#class-page .class-process-section { margin-top: 20px; }
+#class-page .button.dark { border-color: #315ce9; background: #315ce9; color: #fff; }
+@media (max-width: 520px) {
+  body:has(#class-page:not([hidden])) .site-header { display: flex; height: auto; min-height: 0; flex-direction: column; align-items: stretch; gap: 11px; padding: 14px 16px 10px; }
+  body:has(#class-page:not([hidden])) .wordmark { width: auto; }
+  body:has(#class-page:not([hidden])) .wordmark-name { display: flex; align-items: center; white-space: nowrap; }
+  body:has(#class-page:not([hidden])) .wordmark > span { display: none; }
+  body:has(#class-page:not([hidden])) .account-header { flex: 0 0 auto; width: 100%; justify-content: flex-start; flex-wrap: nowrap; gap: 20px; overflow-x: auto; scrollbar-width: none; }
+  body:has(#class-page:not([hidden])) .account-header > * { flex: 0 0 auto; white-space: nowrap; }
+  #class-page .class-main { padding: 28px 16px 60px; }
+  #class-page .class-code-box, #class-page .class-col, #class-page .class-col + .class-col, #class-page .class-process-section { padding: 20px; }
+}
 body.cover-active { height: auto; min-height: 100svh; overflow: auto; }
 #cover-page.cover-page { display: block; min-height: 100svh; background: #f8f9fc; color: #142038; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Microsoft YaHei", sans-serif; }
 #cover-page * { text-shadow: none; }
@@ -141,3 +159,4 @@ body:has(#student-home:not([hidden])) .site-header, body:has(#coach-page:not([hi
   .coach-layout .stat-tile { min-width: 0; }
   .coach-layout .stat-tile strong { font-size: 20px; }
 }
+

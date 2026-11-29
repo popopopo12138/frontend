@@ -1302,6 +1302,7 @@ async function renderCoachHome() {
     }
     const classes = selectedTerm ? allClasses.filter(item => item.term === selectedTerm) : allClasses;
     state.coachClasses = classes;
+    if (typeof renderCoachTodos === 'function') renderCoachTodos(classes);
     if (!state.coachClassId || !classes.some(item => item.id === state.coachClassId)) {
       state.coachClassId = classes.length ? classes[0].id : null;
     }

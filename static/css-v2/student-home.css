@@ -152,7 +152,7 @@ body:not(.cover-active):has(#upload-page:not([hidden]))::before, body:not(.cover
 #upload-page .upload-main > .intro { color: #64748b; }
 #upload-page .upload-box, #upload-page:has(#file-selection[hidden]) .upload-box { background: #f8faff; border-color: #e6ecf7; box-shadow: none; }
 #upload-page .choose-video, #upload-page:has(#file-selection[hidden]) .choose-video { padding: 14px; gap: 12px; }
-#upload-page .upload-preview-illustration, #upload-page:has(#file-selection[hidden]) .upload-preview-illustration { min-height: 132px; padding: 14px; gap: 6px; background: #fff; border-color: #b9c9e4; box-shadow: none; }
+#upload-page .upload-preview-illustration, #upload-page:has(#file-selection[hidden]) .upload-preview-illustration { min-height: 96px; padding: 10px; gap: 4px; background: #fff; border-color: #b9c9e4; box-shadow: none; }
 #upload-page .upload-preview-illustration:hover { background: #f6f9ff; border-color: #315ce9; }
 #upload-page .upload-drop-icon { width: 36px; height: 36px; color: #315ce9; background: #edf3ff; border: 0; box-shadow: none; }
 #upload-page .upload-drop-title { color: #1d2d44; }
@@ -176,7 +176,7 @@ body:not(.cover-active):has(#upload-page:not([hidden]))::before, body:not(.cover
   body:has(#upload-page:not([hidden])) .account-header { flex: 0 0 auto; width: 100%; justify-content: flex-start; flex-wrap: nowrap; gap: 20px; overflow-x: auto; scrollbar-width: none; }
   body:has(#upload-page:not([hidden])) .account-header > * { flex: 0 0 auto; white-space: nowrap; }
   #upload-page .upload-main, #upload-page:has(#file-selection[hidden]) .upload-main { padding: 20px; }
-  #upload-page .upload-preview-illustration, #upload-page:has(#file-selection[hidden]) .upload-preview-illustration { min-height: 122px; }
+  #upload-page .upload-preview-illustration, #upload-page:has(#file-selection[hidden]) .upload-preview-illustration { min-height: 104px; }
   #upload-page .source-actions, #upload-page:has(#file-selection[hidden]) .source-actions { flex-direction: row; }
   #upload-page #album-btn, #upload-page #camera-btn { padding: 0 8px; }
 }
@@ -202,4 +202,75 @@ body:not(.cover-active):has(#upload-page:not([hidden]))::before, body:not(.cover
   .coach-layout .stat-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .coach-layout .stat-tile { min-width: 0; }
   .coach-layout .stat-tile strong { font-size: 20px; }
+}
+
+.student-intro, .coach-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(290px, .8fr); align-items: center; gap: 28px; min-height: 240px; }
+.intro-copy { min-width: 0; }
+.intro-copy .intro-eyebrow, .coach-top .overline { margin: 0 0 10px; color: #aec8ed; font-size: 11px; font-weight: 700; letter-spacing: .12em; }
+.student-intro .intro-copy > p:last-of-type, .coach-intro-text { margin: 10px 0 0; color: #d6e1f2; font-size: 14px; line-height: 1.6; }
+.intro-actions { display: flex; align-items: end; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+.student-term { min-width: 145px; }
+.intro-message { min-height: 40px; padding: 0 14px; border: 1px solid rgba(220,234,255,.38); border-radius: 10px; color: #fff; background: rgba(255,255,255,.09); font: inherit; font-size: 13px; cursor: pointer; }
+.intro-message:hover { background: rgba(255,255,255,.18); }
+.semester-card { padding: 19px 21px; border: 1px solid rgba(219,234,255,.24); border-radius: 16px; background: rgba(9,25,50,.28); backdrop-filter: blur(8px); color: #fff; }
+.semester-card-head { display: flex; justify-content: space-between; align-items: center; padding-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,.15); font-size: 13px; font-weight: 650; }
+.semester-card-head span:last-child { color: #aec8ed; font-size: 10px; letter-spacing: .12em; }
+.semester-task { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; padding: 12px 0; border: 0; border-bottom: 1px solid rgba(255,255,255,.12); color: white; background: none; text-align: left; cursor: pointer; }
+.semester-task:last-child { border-bottom: 0; padding-bottom: 0; }
+.semester-task span { min-width: 0; }
+.semester-task strong, .semester-task small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.semester-task strong { font-size: 14px; font-weight: 600; }
+.semester-task small { margin-top: 5px; color: #c0d1e7; font-size: 12px; }
+.semester-task b { color: #bdd4fb; font-size: 17px; }
+.semester-empty { margin: 14px 0 0; color: #d2dfef; font-size: 13px; line-height: 1.6; }
+.publish-class-option { display: flex; justify-content: space-between; gap: 16px; width: 100%; padding: 15px 0; border: 0; border-bottom: 1px solid #e9eef5; background: transparent; color: #213454; text-align: left; cursor: pointer; }
+.publish-class-option span { color: #74849a; font-size: 13px; }
+.messages-dialog { width: min(880px, 94vw); height: min(660px, 88dvh); max-height: 88dvh; padding: 0; border: 0; border-radius: 20px; background: #fff; color: #1d2d44; box-shadow: 0 24px 80px rgba(16,34,63,.25); overflow: hidden; }
+.messages-dialog[open] { display: flex; flex-direction: column; }
+.messages-dialog::backdrop { background: rgba(10,22,41,.55); backdrop-filter: blur(3px); }
+.messages-header { display: flex; justify-content: space-between; align-items: center; padding: 20px 24px; border-bottom: 1px solid #e9edf4; }
+.messages-header p { margin: 0 0 4px; color: #74849b; font-size: 12px; }
+.messages-header h2 { margin: 0; font-size: 22px; }
+.messages-header button { width: 40px; height: 40px; border: 0; border-radius: 12px; background: #f2f5fa; color: #51637b; font-size: 24px; cursor: pointer; }
+.messages-layout { display: grid; flex: 1; min-height: 0; grid-template-columns: 250px minmax(0,1fr); }
+.messages-sidebar { padding: 18px 14px; border-right: 1px solid #e9edf4; overflow: auto; }
+.messages-sidebar-head { display: flex; justify-content: space-between; align-items: center; padding: 0 6px 14px; font-size: 14px; }
+.messages-sidebar-head button { border: 0; background: none; color: #315ce9; cursor: pointer; }
+.conversation-option { width: 100%; padding: 12px; border: 0; border-radius: 11px; background: transparent; text-align: left; color: #1d2d44; cursor: pointer; }
+.conversation-option.is-active { background: #edf3ff; }
+.conversation-option strong, .conversation-option small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.conversation-option small { margin-top: 5px; color: #718198; font-size: 12px; }
+.messages-main { min-width: 0; display: flex; flex-direction: column; }
+.conversation-heading { padding: 18px 22px; border-bottom: 1px solid #edf0f5; font-weight: 650; }
+.conversation-messages { flex: 1; min-height: 0; padding: 20px 22px; overflow: auto; background: #f7f9fc; }
+.messages-empty { color: #8290a3; font-size: 13px; line-height: 1.6; }
+.message-row { margin-bottom: 14px; }
+.message-row.is-mine { text-align: right; }
+.message-row small { display: block; margin-bottom: 5px; color: #7c8aa0; font-size: 11px; }
+.message-bubble { display: inline-block; max-width: 85%; padding: 10px 13px; border-radius: 14px; background: #fff; border: 1px solid #e6ebf3; text-align: left; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 14px; line-height: 1.5; }
+.message-row.is-mine .message-bubble { background: #315ce9; border-color: #315ce9; color: #fff; }
+.messages-status { margin: 0; padding: 0 20px; color: #a04c39; font-size: 12px; }
+.messages-form { display: flex; align-items: end; gap: 10px; padding: 14px 20px; }
+.messages-form textarea { flex: 1; min-width: 0; padding: 10px 12px; border: 1px solid #dce4ef; border-radius: 10px; resize: vertical; font: inherit; }
+.messages-form button { min-height: 42px; padding: 0 20px; border: 0; border-radius: 10px; background: #315ce9; color: #fff; cursor: pointer; }
+.messages-form button:disabled { opacity: .5; cursor: default; }
+.conversation-create { position: absolute; inset: 83px 0 0; overflow: auto; padding: 24px; background: #fff; }
+.conversation-create h3 { margin: 0 0 18px; }
+.conversation-create label { display: grid; gap: 8px; margin-bottom: 16px; color: #52637a; font-size: 13px; }
+.conversation-create select { min-height: 42px; padding: 8px 10px; border: 1px solid #dce4ef; border-radius: 10px; background: #fff; color: #1d2d44; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+@media (max-width: 700px) {
+  .student-intro, .coach-top { grid-template-columns: 1fr; gap: 22px; padding: 26px 24px; }
+  .student-term { width: auto; flex: 1; }
+  .semester-card { width: 100%; }
+  .messages-dialog { width: 96vw; height: 90dvh; max-height: 90dvh; }
+  .messages-layout { grid-template-columns: 112px minmax(0,1fr); }
+  .messages-sidebar { padding: 14px 6px; }
+  .messages-sidebar-head { align-items: start; flex-direction: column; gap: 8px; }
+  .messages-sidebar-head button { padding: 4px 0; }
+  .conversation-option { padding: 10px 6px; }
+  .conversation-heading { padding: 14px; font-size: 14px; }
+  .conversation-messages { padding: 14px; }
+  .messages-form { padding: 10px; gap: 6px; }
+  .messages-form button { padding: 0 12px; }
 }

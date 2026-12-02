@@ -1,0 +1,69 @@
+html[data-palette="5"] { --p-ink:#013A6E; --p-dark:#013A6E; --p-mid:#0B6C92; --p-main:#087f81; --p-light:#9FE7E3; --p-pop:#E3B5DC; --p-bg:#edf8f8; --p-soft:#dff5f3; --p-line:#c9e7e5; }
+html[data-palette="8"] { --p-ink:#182E7D; --p-dark:#182E7D; --p-mid:#535ab2; --p-main:#5355ae; --p-light:#B3BBF2; --p-pop:#F79F47; --p-bg:#f3f3fb; --p-soft:#e8e9fa; --p-line:#d9dcf3; }
+html[data-palette="9"] { --p-ink:#032139; --p-dark:#032139; --p-mid:#136a71; --p-main:#147775; --p-light:#16C4C3; --p-pop:#FBAFE3; --p-bg:#eff8f7; --p-soft:#dff3f1; --p-line:#cee8e6; }
+html[data-palette] .demo-notice { background:var(--p-dark)!important; }
+html[data-palette] #cover-page.cover-page, html[data-palette] .student-home, html[data-palette] body:has(#student-home:not([hidden])), html[data-palette] body:has(#coach-page:not([hidden])), html[data-palette] #class-page { background:var(--p-bg); color:var(--p-ink); }
+html[data-palette] .welcome-image::after { background:linear-gradient(90deg, var(--p-dark) 0%, color-mix(in srgb,var(--p-dark) 84%,transparent) 32%, color-mix(in srgb,var(--p-mid) 18%,transparent) 100%); }
+html[data-palette] #cover-page #cover-enter.cover-enter, html[data-palette] #upload-page #album-btn, html[data-palette] #upload-page:has(#file-selection[hidden]) #album-btn, html[data-palette] .coach-card-upload .button, html[data-palette] #class-page .button.dark, html[data-palette] .messages-form button { background:var(--p-main); border-color:var(--p-main); color:white; }
+html[data-palette] .welcome-features strong, html[data-palette] .student-section-head h2, html[data-palette] .coach-card h2, html[data-palette] #upload-page .upload-main > h1, html[data-palette] #upload-page .vf-card-head { color:var(--p-ink); }
+html[data-palette] .welcome-features > div::before, html[data-palette] .student-link, html[data-palette] .coach-tab.is-active, html[data-palette] .coach-class-row .button { color:var(--p-main); }
+html[data-palette] .coach-tab.is-active { border-bottom-color:var(--p-main); }
+html[data-palette] .student-intro, html[data-palette] .coach-top { background:linear-gradient(115deg,var(--p-dark),var(--p-mid)); }
+html[data-palette] .student-intro::before, html[data-palette] .coach-top::before { background:repeating-radial-gradient(ellipse at center,transparent 0 25px,color-mix(in srgb,var(--p-light) 32%,transparent) 26px 27px,transparent 28px 43px); }
+html[data-palette] .student-intro::after, html[data-palette] .coach-top::after { background:color-mix(in srgb,var(--p-pop) 22%,transparent); }
+html[data-palette] .student-classes-panel, html[data-palette] .student-tools, html[data-palette] .coach-card { border-color:var(--p-line); }
+html[data-palette] .coach-card-upload { background:var(--p-soft); color:var(--p-ink); }
+html[data-palette] .coach-layout .stat-tile, html[data-palette] #upload-page .metric-chip { background:var(--p-soft); border-color:var(--p-soft); }
+html[data-palette] body:not(.cover-active):has(#upload-page:not([hidden]))::before, html[data-palette] body:not(.cover-active):has(#upload-page:not([hidden]) #file-selection[hidden])::before { background:radial-gradient(circle at 80% 0%,var(--p-soft),transparent 42%),var(--p-bg); }
+html[data-palette] #upload-page .upload-main, html[data-palette] #upload-page:has(#file-selection[hidden]) .upload-main, html[data-palette] #upload-page .shooting-notes, html[data-palette] #upload-page:has(#file-selection[hidden]) .shooting-notes { border-color:var(--p-line); }
+html[data-palette] #upload-page .sport-grid, html[data-palette] #upload-page .upload-box, html[data-palette] #upload-page:has(#file-selection[hidden]) .upload-box { background:var(--p-soft); border-color:var(--p-line); }
+html[data-palette] #upload-page .subaction-btn.is-active { background:var(--p-dark); border-color:var(--p-dark); }
+html[data-palette] #upload-page .upload-drop-icon { background:var(--p-soft); color:var(--p-main); }
+html[data-palette] #upload-page .upload-preview-illustration, html[data-palette] #upload-page:has(#file-selection[hidden]) .upload-preview-illustration { border-color:var(--p-mid); }
+html[data-palette] #upload-page #camera-btn, html[data-palette] #upload-page:has(#file-selection[hidden]) #camera-btn { border-color:var(--p-line); color:var(--p-ink); }
+
+html[data-palette="5"] { --scheme-a:#0B6C92; --scheme-b:#9FE7E3; --scheme-c:#049B9D; --scheme-d:#E3B5DC; --scheme-e:#013A6E; }
+html[data-palette="8"] { --scheme-a:#182E7D; --scheme-b:#F79F47; --scheme-c:#BA6868; --scheme-d:#938FDC; --scheme-e:#B3BBF2; }
+html[data-palette="9"] { --scheme-a:#269A99; --scheme-b:#FBAFE3; --scheme-c:#16C4C3; --scheme-d:#032139; --scheme-e:#E0DDE4; }
+html[data-palette] .welcome-features { gap:14px; padding-top:42px; }
+html[data-palette] .welcome-features > div, html[data-palette] .welcome-features > div:first-child { border:0; border-radius:16px; padding:24px; background:color-mix(in srgb,var(--scheme-b) 42%,white); }
+html[data-palette] .welcome-features > div:nth-child(2) { background:color-mix(in srgb,var(--scheme-c) 22%,white); }
+html[data-palette] .welcome-features > div:nth-child(3) { background:color-mix(in srgb,var(--scheme-d) 32%,white); }
+html[data-palette] .welcome-features > div::before { color:var(--p-ink); }
+html[data-palette] .student-intro, html[data-palette] .coach-top { background:linear-gradient(115deg,var(--p-dark) 0%,var(--p-mid) 72%,var(--scheme-c) 160%); }
+html[data-palette] .student-intro::before, html[data-palette] .coach-top::before { background:repeating-radial-gradient(ellipse at center,transparent 0 25px,color-mix(in srgb,var(--scheme-b) 60%,transparent) 26px 28px,transparent 29px 43px); }
+html[data-palette] .student-intro::after, html[data-palette] .coach-top::after { width:380px; height:380px; right:8%; bottom:-180px; background:color-mix(in srgb,var(--scheme-d) 35%,transparent); }
+html[data-palette] .semester-card { background:color-mix(in srgb,var(--scheme-b) 87%,white); border-color:transparent; color:var(--p-ink); backdrop-filter:none; }
+html[data-palette] .semester-card-head { border-color:color-mix(in srgb,var(--p-ink) 20%,transparent); }
+html[data-palette] .semester-card-head span:last-child { color:var(--p-ink); opacity:.7; }
+html[data-palette] .semester-task { color:var(--p-ink); border-color:color-mix(in srgb,var(--p-ink) 17%,transparent); }
+html[data-palette] .semester-task small, html[data-palette] .semester-task b, html[data-palette] .semester-empty { color:var(--p-ink); opacity:.82; }
+html[data-palette] .student-classes-panel, html[data-palette] .student-tools, html[data-palette] .coach-card { box-shadow:0 8px 25px color-mix(in srgb,var(--p-ink) 5%,transparent); }
+html[data-palette] .student-classes-panel { border-top:5px solid var(--scheme-c); }
+html[data-palette] .student-tools { border-top:5px solid var(--scheme-d); }
+html[data-palette] .student-services { gap:10px; }
+html[data-palette] .student-services button { padding:14px 28px 14px 14px; min-height:90px; border:0; border-radius:12px; background:color-mix(in srgb,var(--scheme-b) 33%,white); }
+html[data-palette] .student-services button:nth-child(3n+2) { background:color-mix(in srgb,var(--scheme-c) 20%,white); }
+html[data-palette] .student-services button:nth-child(3n) { background:color-mix(in srgb,var(--scheme-d) 26%,white); }
+html[data-palette] .student-services button strong, html[data-palette] .student-services button span { color:var(--p-ink); }
+html[data-palette] .student-services button span { opacity:.76; }
+html[data-palette] .student-services b { color:var(--p-ink); opacity:.65; }
+html[data-palette] .coach-card-classes { border-top:5px solid var(--scheme-c); }
+html[data-palette] .coach-card-stats { border-top:5px solid var(--scheme-d); }
+html[data-palette] .coach-card-upload { background:color-mix(in srgb,var(--scheme-b) 34%,white); border-color:color-mix(in srgb,var(--scheme-b) 60%,white); }
+html[data-palette] .coach-layout .stat-tile:nth-child(2), html[data-palette] #upload-page .metric-chip:nth-child(2) { background:color-mix(in srgb,var(--scheme-b) 36%,white); border-color:transparent; }
+html[data-palette] .coach-layout .stat-tile:nth-child(1), html[data-palette] #upload-page .metric-chip:nth-child(1) { background:color-mix(in srgb,var(--scheme-c) 24%,white); border-color:transparent; }
+html[data-palette] #upload-page .metric-chip:nth-child(3) { background:color-mix(in srgb,var(--scheme-d) 27%,white); border-color:transparent; }
+html[data-palette] #upload-page .upload-box, html[data-palette] #upload-page:has(#file-selection[hidden]) .upload-box { background:color-mix(in srgb,var(--scheme-b) 36%,white); border-color:color-mix(in srgb,var(--scheme-b) 65%,white); }
+html[data-palette] #upload-page .sport-grid { background:color-mix(in srgb,var(--scheme-d) 22%,white); }
+html[data-palette] #upload-page .upload-drop-icon { background:color-mix(in srgb,var(--scheme-c) 26%,white); color:var(--p-ink); }
+html[data-palette] #upload-page .upload-main, html[data-palette] #upload-page:has(#file-selection[hidden]) .upload-main { border-top:5px solid var(--scheme-c); }
+html[data-palette] #upload-page .shooting-notes, html[data-palette] #upload-page:has(#file-selection[hidden]) .shooting-notes { border-top:5px solid var(--scheme-d); }
+html[data-palette="8"] .semester-card { background:#B3BBF2; }
+html[data-palette="8"] .student-tools, html[data-palette="8"] .coach-card-stats, html[data-palette="8"] #upload-page .shooting-notes { border-top-color:#BA6868; }
+html[data-palette="8"] .student-intro::after, html[data-palette="8"] .coach-top::after { background:color-mix(in srgb,#F79F47 42%,transparent); }
+html[data-palette="9"] .semester-card { background:#FBAFE3; }
+html[data-palette="9"] .student-tools, html[data-palette="9"] .coach-card-stats, html[data-palette="9"] #upload-page .shooting-notes { border-top-color:#FBAFE3; }
+html[data-palette="9"] .student-services button:nth-child(3n) { background:color-mix(in srgb,#FBAFE3 40%,white); }
+html[data-palette="9"] .student-services button:nth-child(3n+2) { background:color-mix(in srgb,#E0DDE4 65%,white); }
+@media(max-width:520px) { html[data-palette] .welcome-features { gap:10px; } html[data-palette] .student-services button { padding:12px 22px 12px 10px; } html[data-palette] .student-services b { right:6px; } }
